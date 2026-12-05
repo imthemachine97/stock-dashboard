@@ -1,0 +1,15 @@
+# Malaysia page: one Bursa Malaysia stock per line. Lines starting with # are ignored.
+# Use the Yahoo Finance symbol (stock code + .KL), then optionally a short name to show.
+# Edit this list, commit, and push - the Malaysia page updates itself.
+1155.KL  MAYBANK
+1295.KL  PBBANK
+1023.KL  CIMB
+5347.KL  TENAGA
+5819.KL  HLBANK
+5225.KL  IHH
+5183.KL  PCHEM
+6888.KL  AXIATA
+6012.KL  MAXIS
+4863.KL  TM
+1961.KL  IOICORP
+2445.KL  KLK

@@ -53,6 +53,13 @@ h2 { font-size: 20px; }
   justify-content: space-between; align-items: center;
   padding-top: 24px; padding-bottom: 16px;
 }
+.pages { flex-basis: 100%; display: flex; gap: 4px; margin-bottom: 4px; }
+.pages a {
+  color: var(--ink-2); text-decoration: none;
+  padding: 4px 10px; border-radius: 6px;
+}
+.pages a:hover { background: var(--hover); }
+.pages a[aria-current="page"] { color: var(--ink); font-weight: 600; background: var(--hover); }
 .controls { display: flex; gap: 8px; flex-wrap: wrap; }
 .seg {
   display: inline-flex; border: 1px solid var(--border);

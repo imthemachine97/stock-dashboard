@@ -2,13 +2,18 @@
 const state = { data: null, range: 252, view: "cards", selected: null, sortKey: null, sortDir: -1 };
 const $ = (id) => document.getElementById(id);
 const SVG = "http://www.w3.org/2000/svg";
+// Each page says which data file and number locale to use, e.g. <body data-prices="data/prices-my.json" data-locale="en-MY">
+const PAGE = { prices: document.body.dataset.prices || "data/prices.json", locale: document.body.dataset.locale || undefined };
 
 // ---------- formatting ----------
 const money = (v, cur = "USD") =>
-  new Intl.NumberFormat(undefined, { style: "currency", currency: cur }).format(v);
+  new Intl.NumberFormat(PAGE.locale, { style: "currency", currency: cur }).format(v);
 const pct = (v) => (v >= 0 ? "+" : "") + v.toFixed(2) + "%";
 const signed = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
 const parseDay = (s) => new Date(s + "T12:00:00Z");
+// Short display name if the ticker list gave one (e.g. MAYBANK for 1155.KL).
+const disp = (s) => s.label || s.symbol;
+const fullName = (s) => (s.label ? `${s.name} · ${s.symbol.replace(/\.KL$/, "")}` : s.name);
 const fmtDay = (s) =>
   parseDay(s).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
@@ -136,13 +141,13 @@ function renderDetail() {
   const s = state.data.stocks.find((t) => t.symbol === state.selected);
   if (!s) return;
   const st = stats(s);
-  $("d-symbol").textContent = s.symbol;
-  $("d-name").textContent = s.name;
+  $("d-symbol").textContent = disp(s);
+  $("d-name").textContent = fullName(s);
   $("d-price").textContent = money(st.last, s.currency);
   $("d-change").innerHTML =
     changeHTML(st.dayAbs, st.dayPct, "today") + "<br>" + changeHTML(st.rangeAbs, st.rangePct, rangeLabel());
   drawChart($("d-chart"), st.slice, { detailed: true, currency: s.currency });
-  $("d-chart").setAttribute("aria-label", `${s.symbol} closing price, last ${rangeLabel()}`);
+  $("d-chart").setAttribute("aria-label", `${disp(s)} closing price, last ${rangeLabel()}`);
 }
 
 function renderCards() {
@@ -153,8 +158,8 @@ function renderCards() {
     const card = document.createElement("button");
     card.className = "card" + (s.symbol === state.selected ? " sel" : "");
     card.innerHTML = `
-      <div class="row"><span class="sym">${s.symbol}</span><span class="px">${money(st.last, s.currency)}</span></div>
-      <div class="row"><span class="nm">${s.name}</span></div>
+      <div class="row"><span class="sym">${disp(s)}</span><span class="px">${money(st.last, s.currency)}</span></div>
+      <div class="row"><span class="nm">${fullName(s)}</span></div>
       <div class="row chg"><span>${changeHTML(null, st.dayPct, "1D")}</span><span>${changeHTML(null, st.rangePct, rangeLabel())}</span></div>
       <div class="spark"></div>`;
     card.addEventListener("click", () => select(s.symbol));
@@ -166,7 +171,7 @@ function renderCards() {
 function renderTable() {
   const rows = state.data.stocks.map((s) => ({ s, st: stats(s) }));
   const cols = [
-    ["symbol", "Symbol", (r) => r.s.symbol],
+    ["symbol", "Symbol", (r) => disp(r.s)],
     ["name", "Name", (r) => r.s.name],
     ["last", "Last close", (r) => r.st.last],
     ["day", "1D", (r) => r.st.dayPct],
@@ -181,7 +186,7 @@ function renderTable() {
   const arrow = (k) => (state.sortKey === k ? (state.sortDir > 0 ? " ↑" : " ↓") : "");
   $("table").innerHTML = `<table><thead><tr>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(({ s, st }) => `<tr data-s="${s.symbol}">
-      <td><b>${s.symbol}</b></td><td>${s.name}</td><td>${money(st.last, s.currency)}</td>
+      <td><b>${disp(s)}</b></td><td>${fullName(s)}</td><td>${money(st.last, s.currency)}</td>
       <td>${changeHTML(null, st.dayPct)}</td><td>${changeHTML(null, st.rangePct)}</td>
       <td>${money(st.low, s.currency)}</td><td>${money(st.high, s.currency)}</td></tr>`).join("")}</tbody></table>`;
   $("table").querySelectorAll("th").forEach((th) => th.addEventListener("click", () => {
@@ -219,7 +224,7 @@ async function init() {
   wireSeg("ranges", "range", "range", Number);
   wireSeg("views", "view", "view", String);
   try {
-    const res = await fetch("data/prices.json", { cache: "no-cache" });
+    const res = await fetch(PAGE.prices, { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     state.data = await res.json();
   } catch (e) {

@@ -2,13 +2,14 @@ name: Update prices
 
 on:
   schedule:
+    - cron: "30 9 * * 1-5"    # weekdays, 09:30 UTC = 5:30 pm Malaysia (after Bursa Malaysia closes)
     - cron: "30 21 * * 1-5"   # weekdays, 21:30 UTC (after the US market closes)
   workflow_dispatch:           # adds a "Run workflow" button on GitHub
   push:
     branches: [main]
 
 permissions:
-  contents: write   # commit the refreshed data/prices.json
+  contents: write   # commit the refreshed data/*.json
   pages: write      # publish the site
   id-token: write
 
@@ -29,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices.json
+          git add data/
           if git diff --staged --quiet; then
             echo "No changes."
           else
