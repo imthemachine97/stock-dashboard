@@ -3,6 +3,7 @@ name: Update prices
 on:
   schedule:
     - cron: "30 9 * * 1-5"    # weekdays, 09:30 UTC = 5:30 pm Malaysia (after Bursa Malaysia closes)
+    - cron: "0 0,4,13 * * *"   # every day, 8 am, 12 pm and 9 pm Malaysia time (fresh news headlines)
     - cron: "30 21 * * 1-5"   # weekdays, 21:30 UTC (after the US market closes)
   workflow_dispatch:           # adds a "Run workflow" button on GitHub
   push:
@@ -26,6 +27,10 @@ jobs:
       - name: Download prices
         run: python3 scripts/fetch_prices.py
 
+      - name: Download Malaysia news headlines
+        run: python3 scripts/fetch_news.py
+        continue-on-error: true   # a news hiccup shouldn't stop the price update
+
       - name: Save prices to the repository
         run: |
           git config user.name "github-actions[bot]"
@@ -34,7 +39,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes."
           else
-            git commit -m "Update prices"
+            git commit -m "Update prices and news"
             git push
           fi
 

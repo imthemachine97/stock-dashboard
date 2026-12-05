@@ -47,13 +47,32 @@
 
     <section class="grid" id="cards"></section>
     <section class="table-wrap" id="table" hidden></section>
+
+    <section class="news" id="news" data-src="data/news-my.json" aria-labelledby="news-h">
+      <div class="news-head">
+        <div>
+          <h2 id="news-h">Malaysia news</h2>
+          <p class="muted news-updated">Loading…</p>
+        </div>
+        <div class="seg" role="group" aria-label="News topic" id="news-topics">
+          <button data-topic="All" class="on">All</button>
+          <button data-topic="Economy">Economy</button>
+          <button data-topic="Politics">Politics</button>
+          <button data-topic="Nation">Nation</button>
+        </div>
+      </div>
+      <ul class="news-list"></ul>
+      <button class="news-more" hidden>Show more</button>
+    </section>
   </main>
 
   <footer class="muted">
     Bursa Malaysia daily closing prices in ringgit (RM) from Yahoo Finance, refreshed each weekday after the Malaysian market closes.
+    Headlines from Malay Mail and Free Malaysia Today; topics are tagged automatically.
     For information only - not investment advice.
   </footer>
 
   <script src="app.js"></script>
+  <script src="news.js"></script>
 </body>
 </html>
