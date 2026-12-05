@@ -6,7 +6,7 @@
   const list = box.querySelector(".news-list");
   const more = box.querySelector(".news-more:not(.news-less)");
   const less = box.querySelector(".news-less");
-  const STEP = 8;
+  const STEP = 4;
   let items = [], tag = "All", shown = STEP;
 
   function when(iso) {
