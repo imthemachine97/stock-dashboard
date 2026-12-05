@@ -239,6 +239,7 @@ async function init() {
   const fromHash = decodeURIComponent(location.hash.slice(1)).toUpperCase();
   state.selected = state.data.stocks.some((s) => s.symbol === fromHash) ? fromHash : state.data.stocks[0]?.symbol;
   render();
+  document.dispatchEvent(new Event("prices-loaded"));
   let t;
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(render, 150); });
 }

@@ -125,24 +125,43 @@ th { color: var(--ink-2); font-weight: 600; cursor: pointer; user-select: none; 
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: var(--hover); }
 
+/* News: terminal-style panel, same in light and dark mode */
 .news {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: 16px; margin-top: 16px;
+  --term-bg: #0a0a0a; --term-amber: #ffa028; --term-white: #ffffff;
+  --term-dim: #8a8a8a; --term-line: #222;
+  background: var(--term-bg); color: var(--term-amber);
+  border: 1px solid #1d1d1d; border-radius: 12px; padding: 14px 16px 10px; margin-bottom: 16px;
 }
-.news-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.news-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.news h2 { color: var(--term-white); font-size: 16px; letter-spacing: 0.02em; }
+.news-updated { color: var(--term-dim); margin: 2px 0 0; font-size: 12px; }
+.news-tabs { display: inline-flex; border: 1px solid #333; border-radius: 8px; overflow: hidden; }
+.news-tabs button, .news-more {
+  font: inherit; font-size: 13px; color: var(--term-dim); background: none; border: 0;
+  padding: 5px 12px; cursor: pointer;
+}
+.news-tabs button:hover, .news-more:hover { color: var(--term-white); background: #1a1a1a; }
+.news-tabs button.on { color: var(--term-bg); background: var(--term-amber); font-weight: 600; }
 .news-list { list-style: none; margin: 8px 0 0; padding: 0; }
-.news-list li { padding: 10px 0; border-bottom: 1px solid var(--grid); }
-.news-list li:last-child { border-bottom: 0; }
-.news-list a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
-.news-list a:hover { text-decoration: underline; }
-.news-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; font-size: 12px; }
-.news-meta .muted { margin: 0; }
-.tag { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--hover); color: var(--ink-2); }
-.tag-economy { background: var(--series-wash); color: var(--series); }
-.news-more {
-  font: inherit; color: var(--ink-2); background: none; cursor: pointer;
-  border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; margin-top: 8px;
+.news-list li {
+  display: grid; grid-template-columns: 52px 1fr; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--term-line);
 }
-.news-more:hover { background: var(--hover); }
+.news-list li:last-child { border-bottom: 0; }
+.news-list time { color: var(--term-dim); font-size: 12px; padding-top: 3px; }
+.news-list a { color: var(--term-white); text-decoration: none; font-size: 16px; line-height: 1.45; font-weight: 700; }
+.news-summary { color: var(--term-amber); opacity: 0.85; margin: 3px 0 0; font-size: 14px; line-height: 1.5; }
+.news-list a:hover { text-decoration: underline; }
+.news-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; font-size: 11px; }
+.chip {
+  font: inherit; color: var(--term-dim); border: 1px solid #333; border-radius: 4px;
+  padding: 0 6px; letter-spacing: 0.03em; text-transform: uppercase; background: none;
+}
+.chip-stock { color: var(--term-white); border-color: #555; cursor: pointer; }
+.chip-stock:hover { background: #222; }
+.news-src { color: var(--term-dim); }
+.news-empty { color: var(--term-dim); display: block !important; }
+.news-buttons { display: flex; gap: 8px; }
+.news-more { border: 1px solid #333; border-radius: 8px; margin-top: 6px; }
 
 footer { padding-top: 20px; padding-bottom: 32px; font-size: 12px; }

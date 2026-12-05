@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Malaysia Stock Watchlist</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-prices="data/prices-my.json" data-locale="en-MY">
   <header class="top">
@@ -31,6 +31,25 @@
   </header>
 
   <main>
+    <section class="news" id="news" data-src="data/news-my.json" aria-labelledby="news-h">
+      <div class="news-head">
+        <div>
+          <h2 id="news-h">News</h2>
+          <p class="news-updated">Loading…</p>
+        </div>
+        <div class="news-tabs" role="group" aria-label="News filter" id="news-tags">
+          <button data-tag="All" class="on">All</button>
+          <button data-tag="Stocks">Stocks</button>
+          <button data-tag="USD/MYR">USD/MYR</button>
+        </div>
+      </div>
+      <ul class="news-list"></ul>
+      <div class="news-buttons">
+        <button class="news-more" hidden>Show more</button>
+        <button class="news-more news-less" hidden>Show less</button>
+      </div>
+    </section>
+
     <section class="detail" id="detail" aria-live="polite">
       <div class="detail-head">
         <div>
@@ -48,31 +67,15 @@
     <section class="grid" id="cards"></section>
     <section class="table-wrap" id="table" hidden></section>
 
-    <section class="news" id="news" data-src="data/news-my.json" aria-labelledby="news-h">
-      <div class="news-head">
-        <div>
-          <h2 id="news-h">Malaysia news</h2>
-          <p class="muted news-updated">Loading…</p>
-        </div>
-        <div class="seg" role="group" aria-label="News topic" id="news-topics">
-          <button data-topic="All" class="on">All</button>
-          <button data-topic="Economy">Economy</button>
-          <button data-topic="Politics">Politics</button>
-          <button data-topic="Nation">Nation</button>
-        </div>
-      </div>
-      <ul class="news-list"></ul>
-      <button class="news-more" hidden>Show more</button>
-    </section>
   </main>
 
   <footer class="muted">
     Bursa Malaysia daily closing prices in ringgit (RM) from Yahoo Finance, refreshed each weekday after the Malaysian market closes.
-    Headlines from Malay Mail and Free Malaysia Today; topics are tagged automatically.
+    Headlines from Malay Mail and Free Malaysia Today, picked automatically for their likely effect on Bursa stocks or USD/MYR.
     For information only - not investment advice.
   </footer>
 
-  <script src="app.js"></script>
-  <script src="news.js"></script>
+  <script src="app.js?v=6"></script>
+  <script src="news.js?v=6"></script>
 </body>
 </html>
